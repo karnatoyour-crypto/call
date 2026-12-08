@@ -36,12 +36,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK 36
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK 36 & Build Tools
         run: |
-          sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+          SDK_MANAGER=$(command -v sdkmanager || find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          echo "Using sdkmanager: $SDK_MANAGER"
+          yes | "$SDK_MANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDK_MANAGER" "platforms;android-36" "build-tools;35.0.0" "platform-tools"
 
       - name: Cache Robolectric runtime jars in ~/.m2/repository
         uses: actions/cache@v4
